@@ -37,7 +37,7 @@ jobs:
 
       - name: Install Playwright Chromium (isolated from the site lockfile)
         run: |
-          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.56.1
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@latest
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
 
       - name: Top up candidates if backlog is low
