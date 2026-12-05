@@ -170,7 +170,10 @@ async function github(path) {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${API_ROOT}${path}`, { headers });
+  const response = await fetch(`${API_ROOT}${path}`, {
+    headers,
+    signal: AbortSignal.timeout(15_000),
+  });
   if (!response.ok) {
     const remaining = response.headers.get("x-ratelimit-remaining");
     const error = new Error(`GitHub API ${response.status} for ${path}${remaining ? ` (rate remaining: ${remaining})` : ""}`);
@@ -253,7 +256,7 @@ async function inspectRepository(repo, config) {
 async function searchRepositories(config) {
   const repositories = new Map();
   for (const query of config.queries) {
-    const result = await github(`/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=20`);
+    const result = await github(`/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=40`);
     for (const repo of result.items || []) repositories.set(repo.full_name, repo);
   }
   return [...repositories.values()];
@@ -324,6 +327,9 @@ function updateCandidateQueue(queueSource, candidates, rejectedBySource, history
   });
 
   rows = rows.map((row) => {
+    // Only refresh rows that are still unreviewed candidates. Published, paused, rejected,
+    // or in-review rows carry verified evidence that discovery must never overwrite.
+    if (row.status !== "candidate") return row;
     const candidate = candidateBySource.get(repositoryUrlFromText(row.source));
     if (!candidate) return row;
     return {
@@ -398,7 +404,7 @@ async function main() {
   candidates.sort(comparePopularity);
   const reportCandidates = candidates.slice(0, config.reportCandidateLimit);
   const requestedLimit = options.limit ?? config.defaultAddLimit;
-  const queueUpdate = updateCandidateQueue(queueSource, reportCandidates, rejectedBySource, history, config, requestedLimit);
+  const queueUpdate = updateCandidateQueue(queueSource, candidates, rejectedBySource, history, config, requestedLimit);
   const report = buildReport({ candidates: reportCandidates, skipped, queries: config.queries });
 
   console.log(`Searched ${repositories.length} unique repositories.`);

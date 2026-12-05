@@ -1,4 +1,4 @@
-name: Publish one reviewed game weekly
+name: Publish one game weekly (fully automated)
 
 on:
   schedule:
@@ -6,19 +6,110 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: billybobgames-content
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # Runs untrusted third-party build code, so it has no secrets, a read-only token,
+  # and no persisted git credentials. It only produces a patch artifact.
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      prepared: ${{ steps.import.outputs.prepared }}
+      route: ${{ steps.import.outputs.route }}
+      has_changes: ${{ steps.patch.outputs.has_changes }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Playwright Chromium (isolated from the site lockfile)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Top up candidates if backlog is low
+        run: |
+          count=$(grep -c '| candidate |' game-queue.md || true)
+          if [ "$count" -lt 4 ]; then
+            node scripts/discover-open-games.mjs --limit 4
+          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Import, build, and smoke-test the top candidate
+        id: import
+        run: node scripts/auto-publish-game.mjs prepare --max-attempts 4 >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright/index.mjs
+
+      - name: Package changes as a patch
+        id: patch
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --binary > "$RUNNER_TEMP/release.patch"
+            git diff --cached --stat
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload patch
+        if: steps.patch.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-patch
+          path: ${{ runner.temp }}/release.patch
+          retention-days: 14
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.has_changes == 'true' || needs.prepare.outputs.prepared == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Download patch
+        if: needs.prepare.outputs.has_changes == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: release-patch
+          path: ${{ runner.temp }}
+
+      - name: Verify the patch only touches allowed paths
+        if: needs.prepare.outputs.has_changes == 'true'
+        run: |
+          route="${{ needs.prepare.outputs.route }}"
+          slug="${route#/}"
+          allowed='^(game-queue\.md|reports/game-discovery\.md|data/game-publication-history\.json|src/app/sitemap\.ts|scripts/update-popular-games\.mjs|src/app/\(site\)/_data/game-catalog\.ts|src/app/\(site\)/page\.tsx'
+          if [ -n "$slug" ]; then
+            esc=$(printf '%s' "$slug" | sed 's/[.[\*^$()+?{|]/\\&/g')
+            allowed="$allowed|public/games/$esc/.*|public/images/games/$esc-gameplay\.png|src/app/\(site\)/$esc/page\.tsx"
+          fi
+          allowed="$allowed)$"
+          bad=$(git apply --numstat "$RUNNER_TEMP/release.patch" | cut -f3 | grep -Ev "$allowed" || true)
+          if [ -n "$bad" ]; then
+            echo "Patch touches unexpected paths:"; echo "$bad"; exit 1
+          fi
+          git apply --index "$RUNNER_TEMP/release.patch"
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -31,23 +122,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Select the highest-ranked reviewed game
+      - name: Select the ready game
         id: release
         run: node scripts/weekly-game-release.mjs select >> "$GITHUB_OUTPUT"
 
-      - name: Explain an empty release queue
-        if: steps.release.outputs.has_ready != 'true'
-        run: echo "No reviewed game is marked ready; nothing will be deployed."
-
       - name: Check publication safeguards
-        if: steps.release.outputs.has_ready == 'true'
         run: pnpm game:check
+
+      - name: Type-check
+        if: steps.release.outputs.has_ready == 'true'
+        run: pnpm exec tsc --noEmit
 
       - name: Build Cloudflare Worker
         if: steps.release.outputs.has_ready == 'true'
         run: pnpm run build:vinext
 
-      - name: Deploy one reviewed game
+      - name: Deploy
         if: steps.release.outputs.has_ready == 'true'
         run: pnpm run deploy:vinext
         env:
@@ -58,11 +148,19 @@ jobs:
         if: steps.release.outputs.has_ready == 'true'
         run: node scripts/weekly-game-release.mjs mark --route "${{ steps.release.outputs.route }}"
 
-      - name: Commit release record
-        if: steps.release.outputs.has_ready == 'true'
+      - name: Commit game files and release record
         run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add game-queue.md data/game-release-log.json
-          git commit -m "chore: record weekly game release ${{ steps.release.outputs.route }}"
+          if [ "${{ steps.release.outputs.has_ready }}" = "true" ]; then
+            git commit -m "feat: auto-publish weekly game ${{ steps.release.outputs.route }}"
+          else
+            git commit -m "chore: record auto-rejected game candidates"
+          fi
+          git pull --rebase
           git push

@@ -10,7 +10,9 @@
   "queries": [
     "topic:html5-game stars:>=5 archived:false fork:false",
     "topic:web-game stars:>=5 archived:false fork:false",
-    "topic:phaser-game stars:>=5 archived:false fork:false"
+    "topic:phaser-game stars:>=5 archived:false fork:false",
+    "topic:browser-game stars:>=5 archived:false fork:false",
+    "topic:javascript-game stars:>=5 archived:false fork:false"
   ],
   "excludedKeywords": [
     "pokemon",
