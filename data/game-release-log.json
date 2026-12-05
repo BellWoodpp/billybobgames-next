@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-14",
+  "updatedAt": "2026-12-05",
   "purpose": "Append-only record of successful weekly game deployments.",
   "releases": [
     {
@@ -10,6 +10,14 @@
       "popularityAtRelease": "GitHub 281 stars; 105 forks",
       "languageAtRelease": "English confirmed on desktop and 390px mobile",
       "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/38433637840"
+    },
+    {
+      "route": "/snake-game",
+      "title": "Snake Game",
+      "publishedAt": "2026-12-05",
+      "popularityAtRelease": "GitHub 131 stars; 49 forks",
+      "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
+      "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/47492510635"
     }
   ]
 }

@@ -77,6 +77,14 @@ export const gameCategories: GameCategory[] = [
 
 export const catalogGames: CatalogGame[] = [
   {
+    href: "/snake-game",
+    title: "Snake Game",
+    img: "/images/games/snake-game-gameplay.png",
+    alt: "Snake Game gameplay screenshot",
+    description: "Play Snake Game free in your browser. A sleek, masterfully crafted revival of the legendary arcade experience, engineered for pure nostalgia and modern web performance.",
+    categories: ["arcade-games"],
+  },
+  {
     href: "/c4",
     title: "C4 – Connect Four",
     img: "/images/games/c4-gameplay.png",

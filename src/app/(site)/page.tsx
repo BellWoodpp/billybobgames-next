@@ -117,6 +117,14 @@ const homeStructuredData = {
 
 const otherGames: HomeGame[] = [
   {
+    href: "/snake-game",
+    title: "Snake Game",
+    img: "/images/games/snake-game-gameplay.png",
+    alt: "Snake Game gameplay screenshot",
+    imageFit: "contain",
+    newUntil: "2027-01-04T23:59:59+08:00",
+  },
+  {
     href: "/c4",
     title: "C4 – Connect Four",
     img: "/images/games/c4-gameplay.png",
@@ -327,6 +335,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <section className={styles.infoCard} aria-labelledby="recent-site-work-heading">
               <h3 id="recent-site-work-heading">Recently added or maintained</h3>
               <ul>
+                <li><Link href="/snake-game">Snake Game</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/c4">C4 – Connect Four</Link> was added with verified English desktop and mobile play.</li>
                 <li><Link href="/brush-jjaemu">Brush Jjaemu</Link> was added with browser-ready game files.</li>
                 <li><Link href="/fire-red">Pokémon FireRed</Link> received a dedicated browser play page.</li>

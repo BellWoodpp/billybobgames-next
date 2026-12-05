@@ -1,8 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-16",
+  "updatedAt": "2026-12-05",
   "purpose": "Permanent publication ledger used to prevent duplicate game titles, routes, and source repositories.",
   "entries": [
+    {
+      "title": "Snake Game",
+      "route": "/snake-game",
+      "currentlyPublished": true,
+      "legacy": false,
+      "firstRecordedAt": "2026-12-05",
+      "publishedAt": "2026-12-05",
+      "languageStatus": "english-confirmed",
+      "sourceUrls": [
+        "https://github.com/ramazancetinkaya/snake-game"
+      ],
+      "catalogSnapshot": {
+        "description": "Play Snake Game free in your browser. A sleek, masterfully crafted revival of the legendary arcade experience, engineered for pure nostalgia and modern web performance.",
+        "image": "/images/games/snake-game-gameplay.png",
+        "categories": [
+          "arcade-games"
+        ]
+      },
+      "revisions": [
+        {
+          "recordedAt": "2026-12-05",
+          "contentSha256": "e91877e698592ecaa36de10a790dec1ce7fd09a48368abec2ace042f2257edd0"
+        }
+      ]
+    },
     {
       "title": "C4 – Connect Four",
       "route": "/c4",
