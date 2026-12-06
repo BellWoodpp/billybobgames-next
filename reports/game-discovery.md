@@ -1,6 +1,6 @@
 # Open game candidate report
 
-Generated: 2026-12-05T07:05:10.344Z
+Generated: 2026-12-06T12:38:13.661Z
 
 This report is an automated first pass, not permission to publish. Candidates are ranked by GitHub stars, then forks, then recent repository activity. A repository license may not cover bundled art, music, fonts, trademarks, or third-party dependencies. Every candidate must still pass source review, an asset-by-asset rights check, an English-language check inside the running game, a clean-room build, and a real desktop/mobile play test.
 
@@ -17,12 +17,12 @@ This report is an automated first pass, not permission to publish. Candidates ar
 | Rank | Repository | Stars | Forks | Language signal | License | Web entry | Live demo | Tree truncated |
 | ---: | --- | ---: | ---: | --- | --- | --- | --- | --- |
 | 1 | [sharkdp/cube-composer](https://github.com/sharkdp/cube-composer) | 2056 | 85 | English declared in HTML | MIT | `index.html` | [opens](https://david-peter.de/cube-composer/) | No |
-| 2 | [rohitg00/k8sgames](https://github.com/rohitg00/k8sgames) | 1500 | 202 | English declared in HTML | Apache-2.0 | `index.html` | Not detected | No |
+| 2 | [rohitg00/k8sgames](https://github.com/rohitg00/k8sgames) | 1503 | 202 | English declared in HTML | Apache-2.0 | `index.html` | Not detected | No |
 | 3 | [dmcinnes/HTML5-Asteroids](https://github.com/dmcinnes/HTML5-Asteroids) | 355 | 335 | Language-neutral or text-light | MIT | `index.html` | Not detected | No |
 | 4 | [henshmi/Classic-Pool-Game](https://github.com/henshmi/Classic-Pool-Game) | 292 | 146 | Language-neutral or text-light | MIT | `index.html` | [opens](https://henshmi.github.io/Classic-Pool-Game/) | No |
 | 5 | [kenrick95/c4](https://github.com/kenrick95/c4) | 281 | 110 | English declared in HTML | MIT | `browser/index.html` | [opens](https://kenrick95.github.io/c4/) | No |
 | 6 | [makaroni4/guitar_bro](https://github.com/makaroni4/guitar_bro) | 158 | 17 | English UI text detected | MIT | `index.html` | [opens](https://makaroni4.github.io/guitar_bro/) | No |
-| 7 | [ramazancetinkaya/snake-game](https://github.com/ramazancetinkaya/snake-game) | 131 | 49 | English declared in HTML | MIT | `index.html` | [opens](https://ramazancetinkaya.github.io/snake-game/) | No |
+| 7 | [ramazancetinkaya/snake-game](https://github.com/ramazancetinkaya/snake-game) | 131 | 48 | English declared in HTML | MIT | `index.html` | [opens](https://ramazancetinkaya.github.io/snake-game/) | No |
 | 8 | [miktaew/yet-another-idle-rpg](https://github.com/miktaew/yet-another-idle-rpg) | 120 | 31 | English declared in HTML | MIT | `index.html` | [opens](https://miktaew.github.io/yet-another-idle-rpg/) | No |
 | 9 | [gd4Ark/2048](https://github.com/gd4Ark/2048) | 113 | 45 | English declared in HTML | MIT | `index.html` | [opens](https://4ark.me/2048/) | No |
 | 10 | [WeiChiaChang/js-pop-quiz](https://github.com/WeiChiaChang/js-pop-quiz) | 92 | 11 | English declared in HTML | MIT | `public/index.html` | [opens](https://js-pop-quiz.vercel.app/) | No |
