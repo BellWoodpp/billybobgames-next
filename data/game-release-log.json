@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "purpose": "Append-only record of successful weekly game deployments.",
   "releases": [
     {
@@ -18,6 +18,14 @@
       "popularityAtRelease": "GitHub 131 stars; 49 forks",
       "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
       "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/47492510635"
+    },
+    {
+      "route": "/classic-pool-game",
+      "title": "Classic Pool Game",
+      "publishedAt": "2026-12-07",
+      "popularityAtRelease": "GitHub 292 stars; 146 forks",
+      "languageAtRelease": "Language-neutral confirmed by automated headless Chromium check on desktop and 390px mobile",
+      "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/47835887947"
     }
   ]
 }

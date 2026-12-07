@@ -77,6 +77,14 @@ export const gameCategories: GameCategory[] = [
 
 export const catalogGames: CatalogGame[] = [
   {
+    href: "/classic-pool-game",
+    title: "Classic Pool Game",
+    img: "/images/games/classic-pool-game-gameplay.png",
+    alt: "Classic Pool Game gameplay screenshot",
+    description: "Play Classic Pool Game free in your browser. Classic 8 Ball pool game written in JavaScript.",
+    categories: ["arcade-games"],
+  },
+  {
     href: "/snake-game",
     title: "Snake Game",
     img: "/images/games/snake-game-gameplay.png",

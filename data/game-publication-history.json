@@ -1,8 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "purpose": "Permanent publication ledger used to prevent duplicate game titles, routes, and source repositories.",
   "entries": [
+    {
+      "title": "Classic Pool Game",
+      "route": "/classic-pool-game",
+      "currentlyPublished": true,
+      "legacy": false,
+      "firstRecordedAt": "2026-12-07",
+      "publishedAt": "2026-12-07",
+      "languageStatus": "language-neutral-confirmed",
+      "sourceUrls": [
+        "https://github.com/henshmi/Classic-Pool-Game"
+      ],
+      "catalogSnapshot": {
+        "description": "Play Classic Pool Game free in your browser. Classic 8 Ball pool game written in JavaScript.",
+        "image": "/images/games/classic-pool-game-gameplay.png",
+        "categories": [
+          "arcade-games"
+        ]
+      },
+      "revisions": [
+        {
+          "recordedAt": "2026-12-07",
+          "contentSha256": "351ad36035106e854b7f2a3914d067081e20b789d32386563f1cf9df87b247ce"
+        }
+      ]
+    },
     {
       "title": "Snake Game",
       "route": "/snake-game",
