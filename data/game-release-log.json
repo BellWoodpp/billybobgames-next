@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "purpose": "Append-only record of successful weekly game deployments.",
   "releases": [
     {
@@ -26,6 +26,14 @@
       "popularityAtRelease": "GitHub 292 stars; 146 forks",
       "languageAtRelease": "Language-neutral confirmed by automated headless Chromium check on desktop and 390px mobile",
       "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/47835887947"
+    },
+    {
+      "route": "/guitar-bro",
+      "title": "Guitar Bro",
+      "publishedAt": "2026-12-15",
+      "popularityAtRelease": "GitHub 159 stars; 17 forks",
+      "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
+      "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/49376715779"
     }
   ]
 }

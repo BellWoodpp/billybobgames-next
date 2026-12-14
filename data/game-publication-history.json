@@ -1,8 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "purpose": "Permanent publication ledger used to prevent duplicate game titles, routes, and source repositories.",
   "entries": [
+    {
+      "title": "Guitar Bro",
+      "route": "/guitar-bro",
+      "currentlyPublished": true,
+      "legacy": false,
+      "firstRecordedAt": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "languageStatus": "english-confirmed",
+      "sourceUrls": [
+        "https://github.com/makaroni4/guitar_bro"
+      ],
+      "catalogSnapshot": {
+        "description": "Play Guitar Bro free in your browser. Guitar Bro – browser game that helps you learn notes on guitar.",
+        "image": "/images/games/guitar-bro-gameplay.png",
+        "categories": [
+          "arcade-games"
+        ]
+      },
+      "revisions": [
+        {
+          "recordedAt": "2026-12-15",
+          "contentSha256": "611d41ae180334fd6673a63b7dd1e87f587f13dd3b3c64320e9706dc938953bf"
+        }
+      ]
+    },
     {
       "title": "Classic Pool Game",
       "route": "/classic-pool-game",

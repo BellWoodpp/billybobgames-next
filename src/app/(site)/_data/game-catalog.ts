@@ -77,6 +77,14 @@ export const gameCategories: GameCategory[] = [
 
 export const catalogGames: CatalogGame[] = [
   {
+    href: "/guitar-bro",
+    title: "Guitar Bro",
+    img: "/images/games/guitar-bro-gameplay.png",
+    alt: "Guitar Bro gameplay screenshot",
+    description: "Play Guitar Bro free in your browser. Guitar Bro – browser game that helps you learn notes on guitar.",
+    categories: ["arcade-games"],
+  },
+  {
     href: "/classic-pool-game",
     title: "Classic Pool Game",
     img: "/images/games/classic-pool-game-gameplay.png",

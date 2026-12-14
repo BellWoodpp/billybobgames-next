@@ -117,6 +117,14 @@ const homeStructuredData = {
 
 const otherGames: HomeGame[] = [
   {
+    href: "/guitar-bro",
+    title: "Guitar Bro",
+    img: "/images/games/guitar-bro-gameplay.png",
+    alt: "Guitar Bro gameplay screenshot",
+    imageFit: "contain",
+    newUntil: "2027-01-14T23:59:59+08:00",
+  },
+  {
     href: "/classic-pool-game",
     title: "Classic Pool Game",
     img: "/images/games/classic-pool-game-gameplay.png",
@@ -343,12 +351,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <section className={styles.infoCard} aria-labelledby="recent-site-work-heading">
               <h3 id="recent-site-work-heading">Recently added or maintained</h3>
               <ul>
+                <li><Link href="/guitar-bro">Guitar Bro</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/classic-pool-game">Classic Pool Game</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/snake-game">Snake Game</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/c4">C4 – Connect Four</Link> was added with verified English desktop and mobile play.</li>
                 <li><Link href="/brush-jjaemu">Brush Jjaemu</Link> was added with browser-ready game files.</li>
                 <li><Link href="/fire-red">Pokémon FireRed</Link> received a dedicated browser play page.</li>
-                <li><Link href="/evolve">Evolve Idle</Link> received updated frame controls and preview support.</li>
               </ul>
             </section>
 
