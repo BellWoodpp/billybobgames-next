@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-21",
   "purpose": "Append-only record of successful weekly game deployments.",
   "releases": [
     {
@@ -34,6 +34,14 @@
       "popularityAtRelease": "GitHub 159 stars; 17 forks",
       "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
       "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/49376715779"
+    },
+    {
+      "route": "/yet-another-idle-rpg",
+      "title": "Yet Another Idle Rpg",
+      "publishedAt": "2026-12-21",
+      "popularityAtRelease": "GitHub 121 stars; 31 forks",
+      "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
+      "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/50785316433"
     }
   ]
 }

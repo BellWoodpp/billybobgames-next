@@ -77,6 +77,14 @@ export const gameCategories: GameCategory[] = [
 
 export const catalogGames: CatalogGame[] = [
   {
+    href: "/yet-another-idle-rpg",
+    title: "Yet Another Idle Rpg",
+    img: "/images/games/yet-another-idle-rpg-gameplay.png",
+    alt: "Yet Another Idle Rpg gameplay screenshot",
+    description: "Play Yet Another Idle Rpg free in your browser. Nya-iRPG / YAIRPG in short. A simple idle rpg game, inspired by Proto23.",
+    categories: ["idle-games", "arcade-games"],
+  },
+  {
     href: "/guitar-bro",
     title: "Guitar Bro",
     img: "/images/games/guitar-bro-gameplay.png",
