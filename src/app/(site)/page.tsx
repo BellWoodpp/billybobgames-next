@@ -117,6 +117,14 @@ const homeStructuredData = {
 
 const otherGames: HomeGame[] = [
   {
+    href: "/2048",
+    title: "2048",
+    img: "/images/games/2048-gameplay.png",
+    alt: "2048 gameplay screenshot",
+    imageFit: "contain",
+    newUntil: "2027-01-27T23:59:59+08:00",
+  },
+  {
     href: "/yet-another-idle-rpg",
     title: "Yet Another Idle Rpg",
     img: "/images/games/yet-another-idle-rpg-gameplay.png",
@@ -359,12 +367,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <section className={styles.infoCard} aria-labelledby="recent-site-work-heading">
               <h3 id="recent-site-work-heading">Recently added or maintained</h3>
               <ul>
+                <li><Link href="/2048">2048</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/yet-another-idle-rpg">Yet Another Idle Rpg</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/guitar-bro">Guitar Bro</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/classic-pool-game">Classic Pool Game</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/snake-game">Snake Game</Link> was added after automated license, loading, and language checks.</li>
                 <li><Link href="/c4">C4 – Connect Four</Link> was added with verified English desktop and mobile play.</li>
-                <li><Link href="/brush-jjaemu">Brush Jjaemu</Link> was added with browser-ready game files.</li>
               </ul>
             </section>
 

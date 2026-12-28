@@ -14,6 +14,7 @@ const OUTPUT_PATH = fileURLToPath(
 );
 
 const GAME_PATHS = [
+  "/2048",
   "/yet-another-idle-rpg",
   "/guitar-bro",
   "/classic-pool-game",

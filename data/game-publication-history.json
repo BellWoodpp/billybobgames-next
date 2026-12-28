@@ -1,8 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "purpose": "Permanent publication ledger used to prevent duplicate game titles, routes, and source repositories.",
   "entries": [
+    {
+      "title": "2048",
+      "route": "/2048",
+      "currentlyPublished": true,
+      "legacy": false,
+      "firstRecordedAt": "2026-12-28",
+      "publishedAt": "2026-12-28",
+      "languageStatus": "english-confirmed",
+      "sourceUrls": [
+        "https://github.com/gd4Ark/2048"
+      ],
+      "catalogSnapshot": {
+        "description": "Play 2048 free in your browser. 🎮 2048 game developed using javascript.",
+        "image": "/images/games/2048-gameplay.png",
+        "categories": [
+          "arcade-games"
+        ]
+      },
+      "revisions": [
+        {
+          "recordedAt": "2026-12-28",
+          "contentSha256": "df5cff294148596ef360752946c39b83f7cebc88ece78df9ca9f24a7830a8633"
+        }
+      ]
+    },
     {
       "title": "Yet Another Idle Rpg",
       "route": "/yet-another-idle-rpg",

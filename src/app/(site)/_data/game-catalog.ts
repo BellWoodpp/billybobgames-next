@@ -77,6 +77,14 @@ export const gameCategories: GameCategory[] = [
 
 export const catalogGames: CatalogGame[] = [
   {
+    href: "/2048",
+    title: "2048",
+    img: "/images/games/2048-gameplay.png",
+    alt: "2048 gameplay screenshot",
+    description: "Play 2048 free in your browser. 🎮 2048 game developed using javascript.",
+    categories: ["arcade-games"],
+  },
+  {
     href: "/yet-another-idle-rpg",
     title: "Yet Another Idle Rpg",
     img: "/images/games/yet-another-idle-rpg-gameplay.png",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "purpose": "Append-only record of successful weekly game deployments.",
   "releases": [
     {
@@ -42,6 +42,14 @@
       "popularityAtRelease": "GitHub 121 stars; 31 forks",
       "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
       "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/50785316433"
+    },
+    {
+      "route": "/2048",
+      "title": "2048",
+      "publishedAt": "2026-12-28",
+      "popularityAtRelease": "GitHub 113 stars; 44 forks",
+      "languageAtRelease": "English confirmed by automated headless Chromium check on desktop and 390px mobile",
+      "deploymentRun": "https://github.com/BellWoodpp/billybobgames-next/actions/runs/52290288590"
     }
   ]
 }
